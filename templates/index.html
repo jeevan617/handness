@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Handwriting Prediction</title>
+    <style>
+        body { font-family: Arial; text-align:center; margin-top:40px; }
+        .box { width:450px; margin:auto; padding:25px; border-radius:10px; background:#f5f5f5; box-shadow:0 0 15px rgba(0,0,0,0.1);}
+        input[type=file]{margin:20px;}
+        button{padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:5px;cursor:pointer;}
+        button:hover{background:#45a049;}
+        .result{margin-top:20px;font-size:18px;padding:15px;background:#fff;border-radius:10px;}
+    </style>
+</head>
+<body>
+<h1>Handwriting Attribute Prediction</h1>
+<div class="box">
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><strong>Gender:</strong> {{ result.gender }}</p>
+        <p><strong>Hand:</strong> {{ result.hand }}</p>
+        <p><strong>Age Group:</strong> {{ result.age }}</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
